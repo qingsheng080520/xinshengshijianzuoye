@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>神奇微生物 | 神奇大自然探索</title>
+    <style>
+    <style>
+        /* 全局重置与暗黑背景 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #0a0f0d; color: #e0e0e0; overflow-x: hidden; }
+
+        /* ====== 顶部炫酷背景区 ====== */
+        .hero-section { 
+            position: relative; width: 100%; height: 50vh; 
+            background-image: url('../image/bg.jpg'); 
+            background-size: cover; background-position: center; 
+            display: flex; justify-content: center; align-items: center;
+            animation: bgZoom 20s infinite alternate linear;
+        }
+        @keyframes bgZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
+        .hero-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1; }
+
+        /* 导航栏：毛玻璃悬浮效果 */
+        .navbar { 
+            position: absolute; top: 20px; right: 40px; display: flex; gap: 10px; z-index: 10;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar a { color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; padding: 5px 15px; border-radius: 20px; transition: all 0.3s; }
+        .navbar a:hover { color: #000; background: #00ff87; box-shadow: 0 0 15px #00ff87; }
+
+        /* 标题：霓虹渐变字 */
+        .logo-text { 
+            color: #fff; font-size: 60px; font-weight: bold; letter-spacing: 8px; z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 255, 135, 0.8), 0 0 40px rgba(0, 255, 135, 0.4);
+            background: linear-gradient(45deg, #fff, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+
+        /* 导航 */
+        .nav-section {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            background-image: url(../image/bg.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+        .navbar {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            display: flex;
+            gap: 20px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .navbar a:hover { color: #ffd700; }
+
+        .content-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #e8e8e8;
+            margin-bottom: 40px;
+            letter-spacing: 4px;
+        }
+
+        /* 两列两行 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .course-card {
+            display: flex;
+            background-color: #161616;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            min-height: 260px;
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(255,255,255,0.12);
+        }
+
+        /* 左侧图片：轻微透明，文字不压在图上 */
+        .img-wrap {
+            flex: 0 0 45%;
+            position: relative;
+            overflow: hidden;
+        }
+        .course-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            display: block;
+        }
+        .img-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.15), rgba(0,0,0,0.35));
+            pointer-events: none;
+        }
+
+        /* 右侧文字区 */
+        .text-wrap {
+            flex: 1;
+            display: flex;
+            padding: 24px 20px;
+            gap: 18px;
+        }
+        /* 标题竖排 */
+        .course-title {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            letter-spacing: 8px;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            padding-right: 14px;
+        }
+        .course-desc {
+            flex: 1;
+            font-size: 14px;
+            color: #cfcfcf;
+            line-height: 1.8;
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="navbar">
+            <a href="../indeX.html">返回首页</a>
+            <a href="plant.html">神奇植物</a>
+            <a href="animal.html">神奇动物</a>
+            <a href="microbe.html">神奇微生物</a>
+            <a href="ecology.html">生态环境</a>
+        </div>
+        <div class="logo-text">神奇微生物</div>
+    </div>
+
+
+    <div class="content-section">
+        <h2 class="section-title">奇妙微生物世界</h2>
+        <div class="card-grid">
+            <!-- 黏菌 -->
+            <div class="course-card">
+                <div class="img-wrap">
+                    <img src="../image/mic1.jpg" alt="黏菌" class="course-img">
+                </div>
+                <div class="text-wrap">
+                    <div class="course-title">黏菌</div>
+                    <div class="course-desc">
+                        黏菌属于原生生物，既不是植物、动物，也不是真菌。它没有大脑和神经细胞，却拥有强大的信息处理能力，可以自主寻找食物、走出迷宫。平时以变形虫形态缓慢移动，环境恶劣时会形成孢子度过难关，是自然界中极具智慧感的微小生命。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 水熊虫 -->
+            <div class="course-card">
+                <div class="img-wrap">
+                    <img src="../image/mic2.jpg" alt="水熊虫" class="course-img">
+                </div>
+                <div class="text-wrap">
+                    <div class="course-title">水熊虫</div>
+                    <div class="course-desc">
+                        水熊虫是缓步动物，体型大多不足1毫米，必须借助显微镜才能看清。它拥有著名的隐生能力：缺水、极寒、高温、强辐射甚至太空真空环境下，都可以脱水休眠，等到环境适宜再复苏，被称为地球上生命力最顽强的生物。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 蓝藻 -->
+            <div class="course-card">
+                <div class="img-wrap">
+                    <img src="../image/mic3.jpg" alt="蓝藻" class="course-img">
+                </div>
+                <div class="text-wrap">
+                    <div class="course-title">蓝藻</div>
+                    <div class="course-desc">
+                        蓝藻又称蓝细菌，是古老的原核生物，也是最早进行光合作用、为地球积累氧气的生命之一。部分蓝藻可以固定空气中的氮；但在水体富营养化时，蓝藻会大量爆发形成水华，释放毒素，破坏水生生态环境。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 酵母菌 -->
+            <div class="course-card">
+                <div class="img-wrap">
+                    <img src="../image/mic4.jpg" alt="酵母菌" class="course-img">
+                </div>
+                <div class="text-wrap">
+                    <div class="course-title">酵母菌</div>
+                    <div class="course-desc">
+                        酵母菌是单细胞真菌。有氧条件下它大量繁殖；无氧时进行无氧呼吸，分解糖类产生酒精和二氧化碳。我们日常制作馒头、面包，以及酿酒，都依赖酵母菌的发酵作用，是与人类生活关系最密切的微生物之一。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

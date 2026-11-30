@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>神奇动物 - 自然大探索</title>
+    <style>
+        /* 全局重置与暗黑背景 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #0a0f0d; color: #e0e0e0; overflow-x: hidden; }
+
+        /* ====== 顶部炫酷背景区 ====== */
+        .hero-section { 
+            position: relative; width: 100%; height: 50vh; 
+            background-image: url('../image/bg.jpg'); 
+            background-size: cover; background-position: center; 
+            display: flex; justify-content: center; align-items: center;
+            animation: bgZoom 20s infinite alternate linear;
+        }
+        @keyframes bgZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
+        .hero-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1; }
+
+        /* 导航栏：毛玻璃悬浮效果 */
+        .navbar { 
+            position: absolute; top: 20px; right: 40px; display: flex; gap: 10px; z-index: 10;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar a { color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; padding: 5px 15px; border-radius: 20px; transition: all 0.3s; }
+        .navbar a:hover { color: #000; background: #00ff87; box-shadow: 0 0 15px #00ff87; }
+
+        /* 标题：霓虹渐变字 */
+        .logo-text { 
+            color: #fff; font-size: 60px; font-weight: bold; letter-spacing: 8px; z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 255, 135, 0.8), 0 0 40px rgba(0, 255, 135, 0.4);
+            background: linear-gradient(45deg, #fff, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+
+/* 单列纵向排列 */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+
+.course-card {
+    display: flex;
+    background-color: #141414;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #4caf50;
+    min-height: 280px;
+}
+
+/* 左侧图片：完整显示，不裁剪 */
+.img-wrap {
+    flex: 0 0 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0d0d0d;
+    overflow: hidden;
+}
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 完整展示整张图，不变形、不裁切 */
+    display: block;
+}
+
+/* 右侧文字区 */
+.text-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 16px;
+    padding: 24px 24px;
+}
+
+/* 竖排标题 */
+.card-title {
+    flex: 0 0 44px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 22px;
+    font-weight: bold;
+    color: #7ed957;
+    letter-spacing: 6px;
+    border-right: 1px solid rgba(126,217,87,0.25);
+    padding-right: 14px;
+}
+
+/* 分条正文 */
+.info-list { flex: 1; min-width: 0; }
+.info-item { margin-bottom: 16px; }
+.info-item:last-child { margin-bottom: 0; }
+.info-head {
+    color: #7ed957;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+.info-text {
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .course-card { flex-direction: column; }
+    .img-wrap { flex: 0 0 220px; }
+}
+</style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="navbar">
+            <a href="../indeX.html">返回首页</a>
+            <a href="plant.html">神奇植物</a>
+            <a href="animal.html">神奇动物</a>
+            <a href="microbe.html">神奇微生物</a>
+            <a href="ecology.html">生态环境</a>
+        </div>
+        <div class="logo-text">神奇动物</div>
+    </div>
+
+    <div class="sub-title">Amazing Animals of Nature</div>
+</div>
+
+<div class="content-section">
+    <h2 class="section-title">自然界的奇异生灵</h2>
+    <div class="card-grid">
+
+        <!-- 卡片1 翎翅夜鹰 -->
+        <div class="course-card">
+            <div class="img-wrap">
+                <img class="card-img" src="../image/animal2.jpg" alt="翎翅夜鹰">
+            </div>
+            <div class="text-wrap">
+                <div class="card-title">翎翅夜鹰</div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-head">1 外形特征</div>
+                        <div class="info-text">翎翅夜鹰体长24-28厘米，体重约59-88克，翼长平均约20.7厘米。繁殖期雄鸟翅膀带有标志性白色斑块，还有细长飘逸的白色长飞羽；雌鸟整体偏红褐色，没有白色饰羽。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">2 栖息分布</div>
+                        <div class="info-text">主要分布在非洲南部，是跨赤道迁徙候鸟，繁殖地位于赤道以南的疏林、草原地带，雨季会跟随适宜的环境迁徙。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">3 生活习性</div>
+                        <div class="info-text">夜行性鸟类，黄昏和夜间外出捕食飞虫，白天趴在地面上依靠保护色隐藏自己，不容易被发现。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">4 物种特点</div>
+                        <div class="info-text">两性在繁殖季外形差异巨大，是它最有辨识度的特点，长长的饰羽只在繁殖季的雄鸟身上出现。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片2 光明女神闪蝶 -->
+        <div class="course-card">
+            <div class="img-wrap">
+                <img class="card-img" src="../image/animal4.jpg" alt="光明女神闪蝶">
+            </div>
+            <div class="text-wrap">
+                <div class="card-title">光明女神闪蝶</div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-head">1 外形特征</div>
+                        <div class="info-text">翅展75–100mm，雄蝶翅膀拥有梦幻金属蓝光泽，翅面带有白色宽带；雌蝶颜色偏暗，蓝色更少。它的蓝色不是色素，是鳞片结构产生的结构色。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">2 栖息分布</div>
+                        <div class="info-text">原生在南美洲亚马逊雨林，喜欢潮湿温暖的热带雨林环境。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">3 生活习性</div>
+                        <div class="info-text">飞行速度快，常在树冠层活动，吸食腐烂果实汁液，很少访花采蜜。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">4 物种特点</div>
+                        <div class="info-text">光线角度改变，翅膀蓝色会跟着变化，是世界上最知名、观赏性最高的闪蝶。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片3 海月水母 -->
+        <div class="course-card">
+            <div class="img-wrap">
+                <img class="card-img" src="../image/animal3.jpg" alt="海月水母">
+            </div>
+            <div class="text-wrap">
+                <div class="card-title">海月水母</div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-head">1 外形特征</div>
+                        <div class="info-text">伞体透明圆盘状，直径10–30cm，伞内有四个马蹄形生殖腺，成熟之后变成粉红色，像四片花瓣。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">2 栖息分布</div>
+                        <div class="info-text">广泛分布在全球浅海近海，在温带、亚热带海域都很常见。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">3 生活习性</div>
+                        <div class="info-text">依靠触手捕食浮游生物，没有专门呼吸器官，依靠体表薄膜交换气体，游动能力弱，大多随海流漂浮。</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-head">4 物种特点</div>
+                        <div class="info-text">生命周期存在水螅体和水母体交替，野外寿命一般只有半年左右。</div>
+                    </div>
+                </div>
+            </div>
+     

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>生态环境 - 自然大探索</title>
+    <style>
+        /* 全局重置与暗黑背景 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #0a0f0d; color: #e0e0e0; overflow-x: hidden; }
+
+        /* ====== 顶部炫酷背景区 ====== */
+        .hero-section { 
+            position: relative; width: 100%; height: 50vh; 
+            background-image: url('../image/bg.jpg'); 
+            background-size: cover; background-position: center; 
+            display: flex; justify-content: center; align-items: center;
+            animation: bgZoom 20s infinite alternate linear;
+        }
+        @keyframes bgZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
+        .hero-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1; }
+
+        /* 导航栏：毛玻璃悬浮效果 */
+        .navbar { 
+            position: absolute; top: 20px; right: 40px; display: flex; gap: 10px; z-index: 10;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar a { color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; padding: 5px 15px; border-radius: 20px; transition: all 0.3s; }
+        .navbar a:hover { color: #000; background: #00ff87; box-shadow: 0 0 15px #00ff87; }
+
+        /* 标题：霓虹渐变字 */
+        .logo-text { 
+            color: #fff; font-size: 60px; font-weight: bold; letter-spacing: 8px; z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 255, 135, 0.8), 0 0 40px rgba(0, 255, 135, 0.4);
+            background: linear-gradient(45deg, #fff, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+
+/* 卡片容器，单列纵向排布 */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+.course-card {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #4caf50;
+}
+/* 背景图 */
+.card-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+/* 左实右虚渐变遮罩：左边透明，向右逐渐变黑虚化 */
+.course-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0,0,0,0) 48%, rgba(0,0,0,0.92) 70%);
+    z-index: 1;
+}
+/* 文字区域，放在右侧虚化区域，浮于图片上方 */
+.card-text-wrap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 48%;
+    height: 100%;
+    padding: 24px 20px;
+    z-index: 2;
+    overflow-y: auto;
+}
+.card-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #7ed957;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+}
+.info-item { margin-bottom: 12px; }
+.info-head {
+    color: #98ee99;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+.info-text {
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* 适配手机，小屏幕改为上下布局 */
+@media (max-width:768px){
+    .course-card{height:auto;min-height:380px;}
+    .course-card::before{background: linear-gradient(to bottom, rgba(0,0,0,0) 35%, rgba(0,0,0,0.9) 65%);}
+    .card-text-wrap{left:0;width:100%;top:auto;bottom:0;height:60%;}
+}
+</style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="navbar">
+            <a href="../indeX.html">返回首页</a>
+            <a href="plant.html">神奇植物</a>
+            <a href="animal.html">神奇动物</a>
+            <a href="microbe.html">神奇微生物</a>
+            <a href="ecology.html">生态环境</a>
+        </div>
+        <div class="logo-text">生态环境</div>
+    </div>
+
+
+<div class="content-section">
+    <h2 class="section-title">多样的生态系统</h2>
+    <div class="card-grid">
+
+        <!-- 1 森林生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco1.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">1.森林生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">热带雨林、亚热带常绿阔叶林、温带落叶阔叶林、寒带针叶林</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">以高大乔木为核心植被；气候湿润，物种丰富；内部多伴有溪流、灌丛</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">望天树、芭蕉、藤本植物、杨树、柳树、枫树</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">猿猴、鹦鹉、树懒、松鼠、野兔、啄木鸟</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 草原生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco2.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">2.草原生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">温带草原、热带稀树草原</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">以草本植物为主，树木稀少；地形开阔；部分区域有季节性河湖</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">针茅、羊草、狼针草、芨芨草</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">斑马、羚羊、黄羊、狼、草原雕</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 荒漠生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco3.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">3.荒漠生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">沙漠、戈壁</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">气候干旱，降水稀少；植被稀疏且耐旱；昼夜温差大</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">仙人掌、沙棘、梭梭树、骆驼刺</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">骆驼、沙狐、响尾蛇、跳鼠</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 湿地生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco4.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">4.湿地生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">沼泽、滩涂、红树林、湖泊湿地、河流湿地、盐碱滩</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">地表常年或季节性积水；被称为“地球之肾”，可净化水质；盐碱滩亚型土壤和水体盐碱度极高</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">芦苇、菖蒲、荷花、红树林、碱蓬、盐角草</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">丹顶鹤，白鹭，鳄鱼，青蛙，招潮蟹</div>
+                </div>
+            </div>
+        </div>
+                <!-- 5 水域生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco5.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">5.水域生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">海洋(近海、深海、深海热泉/海底火山口特殊亚型)、淡水(河流、湖泊、池塘)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">涵盖水生环境;维持全球水循环和气候稳定;深海热泉/海底火山口亚型无光、高温高压依赖化能合成供能</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">海洋:海带、紫菜珊瑚藻深海热泉:化能合成细菌；淡水:水藻、浮萍、荷花</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">海洋:鲨鱼、海豚、海龟；深海热泉:管蠕虫、热泉蟹、盲虾；淡水:鲤鱼、鲫鱼、草鱼</div>
+                </div>
+            </div>
+        </div>
+                <!-- 6 苔原生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco6.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">6.苔原生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">极地苔原、高山苔原</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">气候严寒，无高大树木;植被低矮稀疏;生长季短暂;极地苔原分布于北极圈平原冻土带，高山苔原在山地森林线以上</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">苔藓、地衣、矮灌木、北极罂粟</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">驯鹿、北极狐、雪兔、雷鸟</div>
+                </div>
+            </div>
+        </div>
+                <!-- 7 高山生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco7.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">7.高山生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">高山草甸、高山灌丛、高山苔原、高山荒漠、高山火山口</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">位于山地森林线以上高海拔区域;受低温、强风影响;高山火山口亚型有火山岩基底，伴地热环境</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">高山草甸：雪莲、高山杜鹃、垫状植物；高山火山口:耐热地衣、火山苔藓</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">雪豹、岩羊、藏羚羊、高山兀鹫；高山火山口:高山鼠兔、火山蚋:</div>
+                </div>
+            </div>
+        </div>
+                <!-- 8 洞穴生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco8.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">8.洞穴生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">喀斯特洞穴、熔岩洞穴</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">完全无光的地下环境;依赖外界有机质或化能合成细菌供能;环境稳定，物种多具趋同演化特征(如失明、白化)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物（生产者）</div>
+                    <div class="info-text">苔藓、蕨类(洞口区域)、化能合成细菌</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">洞穴鱼、盲虾、蝙蝠、洞穴蜘蛛</div>
+                </div>
+            </div>
+        </div>
+                <!-- 9 冰川生态系统 -->
+        <div class="course-card">
+            <div class="card-bg" style="background-image:url('../image/eco9.png');"></div>
+            <div class="card-text-wrap">
+                <div class="card-title">9.冰川生态系统</div>
+                <div class="info-item">
+                    <div class="info-head">细分类型</div>
+                    <div class="info-text">山岳冰川、大陆冰川</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">核心特征</div>
+                    <div class="info-text">基底为冰体或裸露冰面，极端寒冷且缺乏土壤;无高等植物，仅存少量耐寒微生物;几乎无大型动物</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型植物</div>
+                    <div class="info-text">耐寒藻类、微生物</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-head">典型动物</div>
+                    <div class="info-text">冰川熊(偶见)、雪蚤</div>
+                </div>
+            </div>
+        </div>

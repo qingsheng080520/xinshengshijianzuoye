@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>神奇植物 - 探索自然</title>
+    <style>
+        /* 全局重置与暗黑背景 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        body { background-color: #0a0f0d; color: #e0e0e0; overflow-x: hidden; }
+
+        /* ====== 顶部炫酷背景区 ====== */
+        .hero-section { 
+            position: relative; width: 100%; height: 50vh; 
+            background-image: url('../image/bg.jpg'); 
+            background-size: cover; background-position: center; 
+            display: flex; justify-content: center; align-items: center;
+            animation: bgZoom 20s infinite alternate linear;
+        }
+        @keyframes bgZoom { 0% { background-size: 100%; } 100% { background-size: 115%; } }
+        .hero-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1; }
+
+        /* 导航栏：毛玻璃悬浮效果 */
+        .navbar { 
+            position: absolute; top: 20px; right: 40px; display: flex; gap: 10px; z-index: 10;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .navbar a { color: #fff; text-decoration: none; font-size: 16px; font-weight: bold; padding: 5px 15px; border-radius: 20px; transition: all 0.3s; }
+        .navbar a:hover { color: #000; background: #00ff87; box-shadow: 0 0 15px #00ff87; }
+
+        /* 标题：霓虹渐变字 */
+        .logo-text { 
+            color: #fff; font-size: 60px; font-weight: bold; letter-spacing: 8px; z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 255, 135, 0.8), 0 0 40px rgba(0, 255, 135, 0.4);
+            background: linear-gradient(45deg, #fff, #00ff87); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* ====== 下方内容区 ====== */
+        .content-section { max-width: 1400px; margin: 60px auto; padding: 0 20px; }
+        .section-title { font-size: 32px; color: #fff; margin-bottom: 50px; text-align: center; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 255, 135, 0.5); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: #00ff87; margin: 15px auto 0; box-shadow: 0 0 10px #00ff87; }
+
+        /* 竖排列表容器 */
+        .vertical-list { display: flex; flex-direction: column; gap: 60px; }
+
+        /* 核心修改：卡片改为左右布局 */
+        .vertical-card {
+            background: rgba(20, 30, 25, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: row; /* 强制左右排列 */
+            align-items: stretch; /* 左右两侧等高 */
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+            overflow: hidden; /* 确保图片圆角不溢出 */
+            min-height: 500px; /* 保证卡片足够高 */
+        }
+        
+        .vertical-card:hover {
+            transform: translateY(-5px); 
+            border-color: rgba(0, 255, 135, 0.8);
+            box-shadow: 0 15px 40px rgba(0, 255, 135, 0.2);
+        }
+
+        /* 左侧：图片霸占半壁江山 */
+        .img-container {
+            width: 50%; /* 占据一半宽度 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vertical-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 保证图片铺满整个左半边 */
+            transition: transform 0.8s ease;
+        }
+
+        .vertical-card:hover .vertical-img { transform: scale(1.05); /* 鼠标悬停微微放大 */ }
+
+        /* 右侧：文字排版区 */
+        .vertical-info {
+            width: 50%; /* 占据另一半 */
+            padding: 40px 50px; /* 留出呼吸空间 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .vertical-title {
+            font-size: 32px; /* 主标题加大 */
+            color: #00ff87;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        /* 分条文本样式 */
+        .info-item {
+            margin-bottom: 20px;
+            font-size: 17px; /* 字体加大 */
+            line-height: 1.8;
+            color: #c0c0c0;
+            display: flex; /* 让序号和文字并排 */
+            align-items: flex-start;
+        }
+
+        .info-item .num {
+            color: #00ff87; /* 序号亮绿色 */
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+            margin-to: 2px;
+        }
+
+        .info-item .text { flex: 1; }
+        .info-item strong { color: #fff; margin-right: 5px; } /* 重点词变白 */
+
+        /* 适配手机：屏幕太小变回上下结构 */
+        @media (max-width: 992px) { 
+            .vertical-card { flex-direction: column; min-height: auto; }
+            .img-container { width: 100%; height: 300px; }
+            .vertical-info { width: 100%; padding: 30px; }
+            .logo-text { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-section">
+        <div class="navbar">
+            <a href="../indeX.html">返回首页</a>
+            <a href="plant.html">神奇植物</a>
+            <a href="animal.html">神奇动物</a>
+            <a href="microbe.html">神奇微生物</a>
+            <a href="ecology.html">生态环境</a>
+        </div>
+        <div class="logo-text">神奇植物</div>
+    </div>
+
+    <div class="content-section">
+        <h2 class="section-title">植物界的奇特生存法则</h2>
+        
+        <div class="vertical-list">
+            
+            <!-- 卡片 1：垫状囊种草（根据你截图里的内容重构） -->
+            <div class="vertical-card">
+                <div class="img-container">
+                    <!-- 记得在你的 image 文件夹里放好这张图 -->
+                    <img src="../image/plant2.jpg" alt="垫状囊种草" class="vertical-img">
+                </div>
+                <div class="vertical-info">
+                    <div class="vertical-title">垫状囊种草：植物界的萌物</div>
+                    
+                    <div class="info-item">
+                        <div class="num">1</div>
+                        <div class="text"><strong>植物简介：</strong>多年生垫状草本植物，典型特征为致密圆垫状株丛，顶端生密集纽扣状花序。植株紧贴地面生长，整体形成紧实半球垫状体；地下生木质化短粗根状茎，反复分枝交织；叶片呈钻形至狭线形，质地硬革质，叶色灰绿，老枯叶宿存包裹株丛基部。花期为南半球雨季，无叶花葶自叶丛中心抽出，大量细小单花密集聚合，花朵直径0.6-1.2cm，花序自中心向外逐步绽放。苞片银白泛浅褐，小花花瓣洁白，雄蕊亮黄，整体造型非常可爱。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">2</div>
+                        <div class="text"><strong>生长分布：</strong>南美洲巴西特有物种，主要集中分布于南美洲巴西特有种，生长于贫瘠沙砾土、裸露岩台与砂质荒原。适应热带高原干湿交替气候，旱季依靠储存枯叶与垫状结构锁住水分，雨季集中完成生长开花。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">3</div>
+                        <div class="text"><strong>植物价值：</strong>少量用于热带岩生造景、高山植物专题盆栽；花序干燥后形态保存完好，可作为小众干花素材。植株可固着沙砾地表，减少坡面水土流失，在南美本土荒野生态科普、山地植被研究中占有重要地位。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">4</div>
+                        <div class="text"><strong>植物趣闻：</strong>当地葡萄牙语俗名意为“金色云团”。它依靠小型蜂类、蝇类完成授粉，花粉粘附虫体实现传播。存留的干枯老叶层层堆叠，如同保温毯，既能减少强光灼烧，又可收集晨间露水供给植株,火灾后雨季垫丛能快速恢复萌发。</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 2：大王花 -->
+            <div class="vertical-card">
+                <div class="img-container">
+                    <img src="../image/plant3.jpg" alt="大王花" class="vertical-img">
+                </div>
+                <div class="vertical-info">
+                    <div class="vertical-title">大王花：世界最大花朵</div>
+                    
+                    <div class="info-item">
+                        <div class="num">1</div>
+                        <div class="text"><strong>植物简介：</strong>又名大花草、腐尸花，是大花草属多种肉质寄生草本的统称，也是地球上拥有最大单朵花的被子植物。成熟花朵具肥厚的花被片，底色暗红至红褐色，表面布满奶白色的凸起疣斑，花心形成巨大碗状空腔，盛花期会散发出浓烈的腐肉般恶臭。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">2</div>
+                        <div class="text"><strong>生长习性：</strong>野生大王花全部原生在东南亚热带雨林，完全舍弃根、茎、叶片与叶绿素，无法进行光合作用；绝大多数时间以类似菌丝的组织潜藏在宿主内，肉眼几乎不可见。多生长于林下湿度极高、腐殖质丰富的雨林底层，无固定开花季节，积累足够养分即可孕育花苞。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">3</div>
+                        <div class="text"><strong>植物价值：</strong>大王花是热带雨林极具标志性的旗舰奇物，诡谲的花朵、独特的寄生生存模式，具有极高的科研价值，是研究植物寄生演化、物种协同关系的重要材料。在部分原产地民俗中，它还拥有特殊文化意象-“死亡与重生”，既被视为生命奇迹，也常与禁忌、厄运联系在一起</div>
+                    </div>
+                </div>
+            </div>
+            <div class="vertical-card">
+                <div class="img-container">
+                    <img src="../image/plant4.jpg" alt="巨风之卵" class="vertical-img">
+                </div>
+                <div class="vertical-info">
+                    <div class="vertical-title">巨风之卵：危险又神秘的守护者</div>
+                    
+                    <div class="info-item">
+                        <div class="num">1</div>
+                        <div class="text"><strong>植物简介：</strong>多年生块根植物，植株的鳞茎半露，表面有许多凸起和凹陷，像一颗巨大而沧桑的球型蛋壳。叶片为灰蓝色调，由中心向两边层层紧密排列着，形成美丽的波浪形扇状结构。花期在休眠季（6-8月），花为黄色或粉红色，花朵被授粉后就会枯萎，干燥后的花序像个车轱辘一样将种子洒落。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">2</div>
+                        <div class="text"><strong>生长习性：</strong>主要分布在纳米比亚西南部至西海岸角，内陆至大卡鲁西部的罗格维尔山脉。它们通常生长在深砂和石灰岩平地上，那里气候干燥、土壤贫瘠，反而练就了其独特的适应能力。</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="num">3</div>
+                        <div class="text"><strong>植物价值：</strong>该植物具有不俗的观赏价值，但由于是刺眼花属的，若在封闭房间中开花，花粉会让人出现辣眼、头晕等中毒症状。在原产地文化中，巨凤之卵因其毒性和少数草药用途而被视为“危险又神秘的守护者”。</div>
+        </div>
+    </div>
+</body>
+</html>
